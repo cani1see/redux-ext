@@ -6,6 +6,7 @@ import { persistReducer, persistStore } from "redux-persist";
 import autoMergeLevel2 from "redux-persist/lib/stateReconciler/autoMergeLevel2";
 import {appStorageInstance} from "@/app/common/utils/indexeddb.ts";
 import {onStoreReady} from "@/background/onStoreReady.ts";
+import { devToolsEnhancer } from '@redux-devtools/remote';
 
 
 const rootReducer = combineReducers(slices);
@@ -39,6 +40,23 @@ const store = configureStore({
       return getDefaultMiddleware(serializableCheckConfig).concat(logger);
     }
     return getDefaultMiddleware(serializableCheckConfig);
+  },
+  devTools: false,
+  enhancers: (getDefaultEnhancers) => {
+    const enhancers = getDefaultEnhancers();
+
+    if (process.env.NODE_ENV !== "production") {
+      enhancers.push(
+        devToolsEnhancer({
+          realtime: true,
+          hostname: 'localhost',
+          port: 18000,
+          name: 'Redux Extension',
+        })
+      );
+    }
+
+    return enhancers;
   },
 })
 const wrapStore = createWrapStore();
