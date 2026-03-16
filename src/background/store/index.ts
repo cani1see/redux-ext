@@ -6,7 +6,7 @@ import { persistReducer, persistStore } from "redux-persist";
 import autoMergeLevel2 from "redux-persist/lib/stateReconciler/autoMergeLevel2";
 import {appStorageInstance} from "@/app/common/utils/indexeddb.ts";
 import {onStoreReady} from "@/background/onStoreReady.ts";
-import { devToolsEnhancer } from '@redux-devtools/remote';
+import { devToolsBridgeMiddleware, initDevToolsBridge, setupDevToolsMessageListener } from '@/background/devtools-bridge';
 
 
 const rootReducer = combineReducers(slices);
@@ -36,28 +36,15 @@ export type BackgroundState = ReturnType<typeof persistedReducer>;
 const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) => {
+    const middleware = getDefaultMiddleware(serializableCheckConfig);
+
     if (process.env.NODE_ENV !== "production") {
-      return getDefaultMiddleware(serializableCheckConfig).concat(logger);
+      // 添加 devtools bridge middleware 和 logger
+      return middleware.concat(devToolsBridgeMiddleware, logger);
     }
-    return getDefaultMiddleware(serializableCheckConfig);
+    return middleware.concat(devToolsBridgeMiddleware);
   },
   devTools: false,
-  enhancers: (getDefaultEnhancers) => {
-    const enhancers = getDefaultEnhancers();
-
-    if (process.env.NODE_ENV !== "production") {
-      enhancers.push(
-        devToolsEnhancer({
-          realtime: true,
-          hostname: 'localhost',
-          port: 18000,
-          name: 'Redux Extension',
-        })
-      );
-    }
-
-    return enhancers;
-  },
 })
 const wrapStore = createWrapStore();
 wrapStore(store);
@@ -67,5 +54,9 @@ export type BackgroundDispatch = typeof store.dispatch;
 persistor.subscribe(() => {
   if (persistor.getState().bootstrapped) {
     onStoreReady();
+    initDevToolsBridge(store);
   }
 });
+
+// 监听 devtools 页面的主动请求
+setupDevToolsMessageListener();

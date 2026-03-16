@@ -1292,6 +1292,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@redux-devtools/core@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "@redux-devtools/core@npm:5.0.0"
+  dependencies:
+    "@redux-devtools/instrument": "npm:^3.0.0"
+  peerDependencies:
+    react: ^16.8.4 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-redux: ^7.0.0 || ^8.0.0 || ^9.0.0
+    redux: ^3.5.2 || ^4.0.0 || ^5.0.0
+  checksum: 10c0/7acb33403322f0add4b7fcdd4ac3fc0cbcf0d3d1311bc31bd990b97b03bcc81a375c3acadeac5483c034572b53386ffb76f05e1a9207853f7f1d5940b68cef4e
+  languageName: node
+  linkType: hard
+
 "@redux-devtools/inspector-monitor-test-tab@npm:^5.0.0":
   version: 5.0.0
   resolution: "@redux-devtools/inspector-monitor-test-tab@npm:5.0.0"
@@ -1368,6 +1381,34 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@redux-devtools/inspector-monitor@npm:^7.0.0":
+  version: 7.0.0
+  resolution: "@redux-devtools/inspector-monitor@npm:7.0.0"
+  dependencies:
+    "@dnd-kit/core": "npm:^6.3.1"
+    "@dnd-kit/modifiers": "npm:^9.0.0"
+    "@dnd-kit/sortable": "npm:^10.0.0"
+    "@dnd-kit/utilities": "npm:^3.2.2"
+    "@types/lodash": "npm:^4.17.24"
+    dateformat: "npm:^5.0.3"
+    hex-rgba: "npm:^1.0.2"
+    immutable: "npm:^5.1.4"
+    javascript-stringify: "npm:^2.1.0"
+    jsondiffpatch: "npm:^0.7.3"
+    lodash.debounce: "npm:^4.0.8"
+    react-base16-styling: "npm:^0.10.0"
+    react-json-tree: "npm:^0.20.0"
+  peerDependencies:
+    "@emotion/react": ^11.14.0
+    "@redux-devtools/core": ^5.0.0
+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react: ^16.8.4 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.4 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    redux: ^3.4.0 || ^4.0.0 || ^5.0.0
+  checksum: 10c0/a33e577e15c53902d9088406f977fff20123ebc6d77ef46cac450e3e87c4a6cac05e382b6096007ce30f1b994cc83f345c57e34cdd9df9cc3f45f96cfd219330
+  languageName: node
+  linkType: hard
+
 "@redux-devtools/instrument@npm:^2.2.0":
   version: 2.2.0
   resolution: "@redux-devtools/instrument@npm:2.2.0"
@@ -1377,6 +1418,15 @@ __metadata:
   peerDependencies:
     redux: ^3.4.0 || ^4.0.0 || ^5.0.0
   checksum: 10c0/266cd15f1ef144bbb4a2ea472c096d2a4fa72341c4c892827d633a3c85b62d1240a35aaeab71a29020f1da4da0ab2f778c176fb30c35546f6a5020a26ba1c56a
+  languageName: node
+  linkType: hard
+
+"@redux-devtools/instrument@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "@redux-devtools/instrument@npm:3.0.0"
+  peerDependencies:
+    redux: ^3.4.0 || ^4.0.0 || ^5.0.0
+  checksum: 10c0/528a92a72332d39ea07d77380ea67f7e3f66bd866e153c70efb9e340265961974bf6e0f3f437758f1c71f46b99c750dd1b1f3648dba751e74e56d0e317b06053
   languageName: node
   linkType: hard
 
@@ -1811,6 +1861,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/base16@npm:*, @types/base16@npm:^1.0.2":
+  version: 1.0.5
+  resolution: "@types/base16@npm:1.0.5"
+  checksum: 10c0/c3859a03ab50bf96e9d08ffb97209f150fd7c7bcfe5fa04b5dc9c874740b9c4f0d6774c6a364dce0aa00b1d3bc5ee80fb07d9cfde83b82dae7e0a2f575eca4b1
+  languageName: node
+  linkType: hard
+
 "@types/chrome@npm:^0.0.306":
   version: 0.0.306
   resolution: "@types/chrome@npm:0.0.306"
@@ -2194,7 +2251,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash.debounce@npm:^4.0.9":
+"@types/lodash.debounce@npm:^4.0.6, @types/lodash.debounce@npm:^4.0.9":
   version: 4.0.9
   resolution: "@types/lodash.debounce@npm:4.0.9"
   dependencies:
@@ -2207,6 +2264,13 @@ __metadata:
   version: 4.17.23
   resolution: "@types/lodash@npm:4.17.23"
   checksum: 10c0/9d9cbfb684e064a2b78aab9e220d398c9c2a7d36bc51a07b184ff382fa043a99b3d00c16c7f109b4eb8614118f4869678dbae7d5c6700ed16fb9340e26cc0bf6
+  languageName: node
+  linkType: hard
+
+"@types/lodash@npm:^4.14.178, @types/lodash@npm:^4.17.24":
+  version: 4.17.24
+  resolution: "@types/lodash@npm:4.17.24"
+  checksum: 10c0/b72f60d4daacdad1fa643edb3faba204c02a01eb1ac00a83ff73496a6d236fc55e459c06106e8ced42277dba932d087d8fc090f8de4ef590d3f91e6d6f7ce85a
   languageName: node
   linkType: hard
 
@@ -2249,6 +2313,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/prop-types@npm:^15.7.3":
+  version: 15.7.15
+  resolution: "@types/prop-types@npm:15.7.15"
+  checksum: 10c0/b59aad1ad19bf1733cf524fd4e618196c6c7690f48ee70a327eb450a42aab8e8a063fbe59ca0a5701aebe2d92d582292c0fb845ea57474f6a15f6994b0e260b2
+  languageName: node
+  linkType: hard
+
 "@types/react-dom@npm:^19.1.9":
   version: 19.2.3
   resolution: "@types/react-dom@npm:19.2.3"
@@ -2273,6 +2344,15 @@ __metadata:
   dependencies:
     csstype: "npm:^3.2.2"
   checksum: 10c0/a7b75f1f9fcb34badd6f84098be5e35a0aeca614bc91f93d2698664c0b2ba5ad128422bd470ada598238cebe4f9e604a752aead7dc6f5a92261d0c7f9b27cfd1
+  languageName: node
+  linkType: hard
+
+"@types/redux-devtools-themes@npm:^1.0.0":
+  version: 1.0.3
+  resolution: "@types/redux-devtools-themes@npm:1.0.3"
+  dependencies:
+    "@types/base16": "npm:*"
+  checksum: 10c0/c460512c83cf4753ba3c61fa0b88d297641d57584fb6a4ca9d72bd8ab0117b22bd5be0444e9196a1062e085c2a98fbd1560ed04117bbf8b91172594eb93c063f
   languageName: node
   linkType: hard
 
@@ -2983,6 +3063,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"base16@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "base16@npm:1.0.0"
+  checksum: 10c0/af1aee7b297d968528ef47c8de2c5274029743e8a4a5f61ec823e36b673781691d124168cb22936c7997f53d89b344c58bf7ecf93eeb148cffa7e3fb4e4b8b18
+  languageName: node
+  linkType: hard
+
 "base64-js@npm:^1.3.1":
   version: 1.5.1
   resolution: "base64-js@npm:1.5.1"
@@ -3500,7 +3587,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"color-convert@npm:^1.9.0":
+"color-convert@npm:^1.9.0, color-convert@npm:^1.9.3":
   version: 1.9.3
   resolution: "color-convert@npm:1.9.3"
   dependencies:
@@ -3548,7 +3635,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"color-string@npm:^1.9.0":
+"color-string@npm:^1.6.0, color-string@npm:^1.9.0":
   version: 1.9.1
   resolution: "color-string@npm:1.9.1"
   dependencies:
@@ -3564,6 +3651,16 @@ __metadata:
   dependencies:
     color-name: "npm:^2.0.0"
   checksum: 10c0/18a9fefec153d885e0dbfb076f3a65cdcd19f52d96c719f2f261e90e5b7dafd13c51baac399d7099eac290f004d340045ab9467312dcc8afefe6f877ec5c4428
+  languageName: node
+  linkType: hard
+
+"color@npm:^3.2.1":
+  version: 3.2.1
+  resolution: "color@npm:3.2.1"
+  dependencies:
+    color-convert: "npm:^1.9.3"
+    color-string: "npm:^1.6.0"
+  checksum: 10c0/39345d55825884c32a88b95127d417a2c24681d8b57069413596d9fcbb721459ef9d9ec24ce3e65527b5373ce171b73e38dbcd9c830a52a6487e7f37bf00e83c
   languageName: node
   linkType: hard
 
@@ -3859,7 +3956,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"csstype@npm:^3.0.2, csstype@npm:^3.1.3, csstype@npm:^3.2.2":
+"csstype@npm:^3.0.10, csstype@npm:^3.0.2, csstype@npm:^3.1.3, csstype@npm:^3.2.2":
   version: 3.2.3
   resolution: "csstype@npm:3.2.3"
   checksum: 10c0/cd29c51e70fa822f1cecd8641a1445bed7063697469d35633b516e60fe8c1bde04b08f6c5b6022136bb669b64c63d4173af54864510fbb4ee23281801841a3ce
@@ -5893,6 +5990,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"immutable@npm:^5.1.4":
+  version: 5.1.5
+  resolution: "immutable@npm:5.1.5"
+  checksum: 10c0/8017ece1578e3c5939ba3305176aee059def1b8a90c7fa2a347ef583ebbd38cbe77ce1bbd786a5fab57e2da00bbcb0493b92e4332cdc4e1fe5cfb09a4688df31
+  languageName: node
+  linkType: hard
+
 "import-fresh@npm:^3.2.1":
   version: 3.3.1
   resolution: "import-fresh@npm:3.3.1"
@@ -6842,6 +6946,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lodash.curry@npm:^4.1.1":
+  version: 4.1.1
+  resolution: "lodash.curry@npm:4.1.1"
+  checksum: 10c0/f0431947dc9236df879fc13eb40c31a2839c958bd0eaa39170a5758c25a7d85d461716a851ab45a175371950b283480615cdd4b07fb0dd1afff7a2914a90696f
+  languageName: node
+  linkType: hard
+
 "lodash.debounce@npm:^4.0.8":
   version: 4.0.8
   resolution: "lodash.debounce@npm:4.0.8"
@@ -6905,7 +7016,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.14.0, lodash@npm:^4.15.0, lodash@npm:^4.17.10, lodash@npm:^4.17.14, lodash@npm:^4.17.20, lodash@npm:^4.17.21, lodash@npm:^4.17.4, lodash@npm:^4.3.0, lodash@npm:^4.8.0":
+"lodash@npm:^4.14.0, lodash@npm:^4.15.0, lodash@npm:^4.17.10, lodash@npm:^4.17.14, lodash@npm:^4.17.19, lodash@npm:^4.17.20, lodash@npm:^4.17.21, lodash@npm:^4.17.4, lodash@npm:^4.3.0, lodash@npm:^4.8.0":
   version: 4.17.23
   resolution: "lodash@npm:4.17.23"
   checksum: 10c0/1264a90469f5bb95d4739c43eb6277d15b6d9e186df4ac68c3620443160fc669e2f14c11e7d8b2ccf078b81d06147c01a8ccced9aab9f9f63d50dcf8cace6bf6
@@ -7941,6 +8052,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"parse-key@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "parse-key@npm:0.2.1"
+  checksum: 10c0/51fb69fd5ef7f6e111f69705cb4e583300f06de9ffc2ed5bc3192085419c5b595a56bd5cf520fb1a0172203c5fbeaba253cf85dc61b46aaec91787b4f5b58015
+  languageName: node
+  linkType: hard
+
 "parse-passwd@npm:^1.0.0":
   version: 1.0.0
   resolution: "parse-passwd@npm:1.0.0"
@@ -8192,7 +8310,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.6.0, prop-types@npm:^15.6.2, prop-types@npm:^15.8.1":
+"prop-types@npm:^15.6.0, prop-types@npm:^15.6.2, prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -8339,6 +8457,34 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-base16-styling@npm:^0.8.0":
+  version: 0.8.2
+  resolution: "react-base16-styling@npm:0.8.2"
+  dependencies:
+    "@types/base16": "npm:^1.0.2"
+    "@types/lodash": "npm:^4.14.178"
+    base16: "npm:^1.0.0"
+    color: "npm:^3.2.1"
+    csstype: "npm:^3.0.10"
+    lodash.curry: "npm:^4.1.1"
+  checksum: 10c0/8a661ff23565237744b1dcdd6655cae7e876f35feaea57d9e95e58ca513bbd8b3888796a8c0c590b756632b132ec35ace28ddb46c897e29c6fa8be2182837c1d
+  languageName: node
+  linkType: hard
+
+"react-dock@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "react-dock@npm:0.3.0"
+  dependencies:
+    "@types/prop-types": "npm:^15.7.3"
+    lodash.debounce: "npm:^4.0.8"
+    prop-types: "npm:^15.7.2"
+  peerDependencies:
+    "@types/react": ^16.3.18
+    react: ^16.3.0
+  checksum: 10c0/20c8e9867d931662e724b63ffb9c9d75c806f0784fa35b3039b9e2c0513b1ded0e6f428b268c112e0b8ff3c4cbee406c332c979907c0ef19cb700b13377620b8
+  languageName: node
+  linkType: hard
+
 "react-dom@npm:^19.1.1":
   version: 19.2.1
   resolution: "react-dom@npm:19.2.1"
@@ -8377,6 +8523,20 @@ __metadata:
   version: 19.2.4
   resolution: "react-is@npm:19.2.4"
   checksum: 10c0/477a7cfc900f24194606e315fa353856a3a13487ea8eca841678817cad4daef64339ea0d1e84e58459fc75dbe0d9ba00bb0cc626db3d07e0cf31edc64cb4fa37
+  languageName: node
+  linkType: hard
+
+"react-json-tree@npm:^0.13.0":
+  version: 0.13.0
+  resolution: "react-json-tree@npm:0.13.0"
+  dependencies:
+    "@types/prop-types": "npm:^15.7.3"
+    prop-types: "npm:^15.7.2"
+    react-base16-styling: "npm:^0.8.0"
+  peerDependencies:
+    "@types/react": ^16.3.18
+    react: ^16.3.0
+  checksum: 10c0/d800bea2fc0cc0bf0b3a9992b348ebd3ed9121ef7d19cb4d3190071c3cfbc87224985a015a83d8b7f99d0fd82954204976ac14724e4bd43cd83b7a2edea97e9a
   languageName: node
   linkType: hard
 
@@ -8496,6 +8656,80 @@ __metadata:
   dependencies:
     resolve: "npm:^1.1.6"
   checksum: 10c0/22c4bb32f4934a9468468b608417194f7e3ceba9a508512125b16082c64f161915a28467562368eeb15dc16058eb5b7c13a20b9eb29ff9927d1ebb3b5aa83e84
+  languageName: node
+  linkType: hard
+
+"redux-devtools-dock-monitor@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "redux-devtools-dock-monitor@npm:1.2.0"
+  dependencies:
+    "@types/prop-types": "npm:^15.7.3"
+    parse-key: "npm:^0.2.1"
+    prop-types: "npm:^15.7.2"
+    react-dock: "npm:^0.3.0"
+  peerDependencies:
+    "@types/react": ^16.3.18
+    react: ^16.3.0
+    redux: ^3.4.0 || ^4.0.0
+    redux-devtools: ^3.4.0
+  checksum: 10c0/d263bb7d55146dad7bb6e11989310e34aff5a7ef06a657e1608cc5761b19798558362186ef0cfa2c715cc750486188931b9ca14d5940c0a2c384824fc00a4eea
+  languageName: node
+  linkType: hard
+
+"redux-devtools-instrument@npm:^1.10.0":
+  version: 1.10.0
+  resolution: "redux-devtools-instrument@npm:1.10.0"
+  dependencies:
+    lodash: "npm:^4.17.19"
+    symbol-observable: "npm:^1.2.0"
+  peerDependencies:
+    redux: ^3.4.0 || ^4.0.0
+  checksum: 10c0/2c75595e82d59cf10aa0dcecb667a3f1c57c0d5ad3153bb8ba316e875fec9c2d2d1d8771da27cad197c38eb9338bbfc6ebba1f8efd74a0e3f2911c1a7a0757b9
+  languageName: node
+  linkType: hard
+
+"redux-devtools-log-monitor@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "redux-devtools-log-monitor@npm:2.1.0"
+  dependencies:
+    "@types/lodash.debounce": "npm:^4.0.6"
+    "@types/prop-types": "npm:^15.7.3"
+    "@types/redux-devtools-themes": "npm:^1.0.0"
+    lodash.debounce: "npm:^4.0.8"
+    prop-types: "npm:^15.7.2"
+    react-json-tree: "npm:^0.13.0"
+    redux-devtools-themes: "npm:^1.0.0"
+  peerDependencies:
+    "@types/react": ^16.9.46
+    react: ^16.3.0
+    redux: ^4.0.5
+    redux-devtools: ^3.4.0
+  checksum: 10c0/622b5644204d63519f4e304db0416e35a9f4c4088be74086c9c44e350cd50fc92c1e093ded325d99f76253b393ede0163b345315efdf9fe04b08559212b35684
+  languageName: node
+  linkType: hard
+
+"redux-devtools-themes@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "redux-devtools-themes@npm:1.0.0"
+  dependencies:
+    base16: "npm:^1.0.0"
+  checksum: 10c0/85053e56f8154b873c2b0ab7b1e172e29bd075cb06ba103d7ab59860ffef2f7e0c2f82b769566243a00faaf650e2f9a6eccace42987735a17698ddd12fe8e630
+  languageName: node
+  linkType: hard
+
+"redux-devtools@npm:^3.7.0":
+  version: 3.7.0
+  resolution: "redux-devtools@npm:3.7.0"
+  dependencies:
+    "@types/prop-types": "npm:^15.7.3"
+    lodash: "npm:^4.17.19"
+    prop-types: "npm:^15.7.2"
+    redux-devtools-instrument: "npm:^1.10.0"
+  peerDependencies:
+    react: ^0.14.9 || ^15.3.0 || ^16.0.0
+    react-redux: ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
+    redux: ^3.5.2 || ^4.0.0
+  checksum: 10c0/65bd7ff3a03acb76db4075bf6974a0f34c932de2ee4b943ca80afe1c55f472cfd4eee247a94b6ec9e6a94b6f5619eac56aa6bb374818af0148980a424500a8d8
   languageName: node
   linkType: hard
 
@@ -9747,6 +9981,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"symbol-observable@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "symbol-observable@npm:1.2.0"
+  checksum: 10c0/009fee50798ef80ed4b8195048288f108b03de162db07493f2e1fd993b33fafa72d659e832b584da5a2427daa78e5a738fb2a9ab027ee9454252e0bedbcd1fdc
+  languageName: node
+  linkType: hard
+
 "tar@npm:^4":
   version: 4.4.19
   resolution: "tar@npm:4.4.19"
@@ -10667,6 +10908,8 @@ __metadata:
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
     "@redux-devtools/app": "npm:^7.0.0"
+    "@redux-devtools/core": "npm:^5.0.0"
+    "@redux-devtools/inspector-monitor": "npm:^7.0.0"
     "@redux-devtools/remote": "npm:^0.9.5"
     "@reduxjs/toolkit": "npm:^2.11.1"
     "@types/chrome": "npm:^0.1.32"
@@ -10682,6 +10925,9 @@ __metadata:
     react-dom: "npm:^19.1.1"
     react-redux: "npm:^9.2.0"
     redux: "npm:^5.0.1"
+    redux-devtools: "npm:^3.7.0"
+    redux-devtools-dock-monitor: "npm:^1.2.0"
+    redux-devtools-log-monitor: "npm:^2.1.0"
     redux-logger: "npm:^3.0.6"
     redux-persist: "npm:^6.0.0"
     remotedev-server: "npm:^0.3.1"

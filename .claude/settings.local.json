@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(yarn add:*)"
+      "Bash(yarn add:*)",
+      "WebFetch(domain:wxt.dev)",
+      "WebFetch(domain:github.com)"
     ],
     "deny": [],
     "ask": []
