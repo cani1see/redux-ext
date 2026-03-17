@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+  import React, { useEffect, useState } from 'react';
 import { createStore, StoreEnhancer } from 'redux';
 import { Provider } from 'react-redux';
-import { createDevTools } from 'redux-devtools';
+import { createDevTools } from '@redux-devtools/core';
 import { InspectorMonitor } from '@redux-devtools/inspector-monitor';
-import { instrument } from '@redux-devtools/instrument';
+import { LogMonitor } from '@redux-devtools/log-monitor';
+import { ChartMonitor } from '@redux-devtools/chart-monitor';
+import { DockMonitor } from '@redux-devtools/dock-monitor';
 
 interface DevToolsMessage {
   type: 'ACTION' | 'STATE' | 'INIT';
@@ -16,22 +18,34 @@ interface DevToolsMessage {
   timestamp: number;
 }
 
-// 创建 DevTools 组件 - 使用 InspectorMonitor
+// 创建包含多个 monitor 的 DevTools
 const DevTools = createDevTools(
-  <InspectorMonitor theme="tomorrow" />
+  <DockMonitor
+    toggleVisibilityKey="ctrl-h"
+    changePositionKey="ctrl-q"
+    changeMonitorKey="ctrl-m"
+    defaultIsVisible={true}
+    defaultPosition="bottom"
+  >
+    <InspectorMonitor
+      dataTypeKey={Symbol.for('__serializedType__')}
+      theme="tomorrow"
+      invertTheme={false}
+    />
+    <LogMonitor theme="tomorrow" />
+    {/*// @ts-ignore*/}
+    <ChartMonitor theme="tomorrow" invertTheme />
+  </DockMonitor>
 );
 
-// DevTools 内部使用的 reducer - 它会被 instrument 包装
+// DevTools 内部使用的 reducer
 function monitoredReducer(state: any = null, action: any) {
-  // 这个 reducer 会接收所有从 background 转发过来的 actions
-  // instrument 会自动记录这些 actions 和对应的 states
   switch (action.type) {
     case '@@DEVTOOLS/INIT':
       return action.payload;
     case '@@DEVTOOLS/UPDATE':
       return action.payload;
     default:
-      // 对于其他 action，返回 action 中携带的 nextState
       return action.nextState !== undefined ? action.nextState : state;
   }
 }
@@ -57,14 +71,12 @@ const DevToolsApp: React.FC = () => {
         if (payload.type === 'INIT') {
           console.log('[DevTools] Received INIT');
           setIsConnected(true);
-          // 初始化 state
           devToolsStore.dispatch({
             type: '@@DEVTOOLS/INIT',
             payload: payload.state
           });
         } else if (payload.type === 'ACTION') {
           console.log('[DevTools] Received ACTION', payload.action?.type);
-          // 转发 action，并携带新的 state
           devToolsStore.dispatch({
             type: payload.action?.type || 'UNKNOWN_ACTION',
             payload: payload.action?.payload,
@@ -115,7 +127,17 @@ const DevToolsApp: React.FC = () => {
   return (
     <Provider store={store}>
       <div style={styles.container}>
-        <DevTools />
+        <div style={styles.header}>
+          <span style={styles.title}>Redux DevTools</span>
+          <div style={styles.shortcuts}>
+            <span style={styles.shortcut}>Ctrl+H: Toggle</span>
+            <span style={styles.shortcut}>Ctrl+Q: Position</span>
+            <span style={styles.shortcut}>Ctrl+M: Switch Monitor (Inspector/Log/Chart)</span>
+          </div>
+        </div>
+        <div style={styles.devtoolsWrapper}>
+          <DevTools />
+        </div>
       </div>
     </Provider>
   );
@@ -127,6 +149,34 @@ const styles: Record<string, React.CSSProperties> = {
     height: '100vh',
     display: 'flex',
     flexDirection: 'column',
+    backgroundColor: '#1e1e1e',
+  },
+  header: {
+    height: '40px',
+    backgroundColor: '#252526',
+    borderBottom: '1px solid #3e3e42',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '0 16px',
+  },
+  title: {
+    fontSize: '13px',
+    fontWeight: 600,
+    color: '#d4d4d4',
+  },
+  shortcuts: {
+    display: 'flex',
+    gap: '16px',
+  },
+  shortcut: {
+    fontSize: '11px',
+    color: '#858585',
+  },
+  devtoolsWrapper: {
+    flex: 1,
+    overflow: 'hidden',
+    position: 'relative',
   },
   loading: {
     display: 'flex',

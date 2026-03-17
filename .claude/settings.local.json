@@ -3,7 +3,12 @@
     "allow": [
       "Bash(yarn add:*)",
       "WebFetch(domain:wxt.dev)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(pkill -f \"wxt\")",
+      "Bash(yarn dev:*)",
+      "Bash(timeout 30 bash -c 'while [ ! -f dist/chrome-mv3-dev/devtools.html ]; do sleep 1; done; echo \"\"Build completed\"\"')",
+      "Bash(npm view:*)",
+      "Bash(yarn remove:*)"
     ],
     "deny": [],
     "ask": []

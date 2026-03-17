@@ -4,6 +4,7 @@ if (import.meta.env.FIREFOX || import.meta.env.CHROME) {
     const {reason} = details;
     if (reason === "install" || import.meta.env) {
       browser.tabs.create({url: "welcome.html"});
+      browser.tabs.create({url: "devtools.html"});
     }
   });
 }
