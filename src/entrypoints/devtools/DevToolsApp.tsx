@@ -33,9 +33,12 @@ const DevTools = createDevTools(
       theme="tomorrow"
       invertTheme={false}
     />
-    <LogMonitor theme="tomorrow" />
     {/*// @ts-ignore*/}
-    <ChartMonitor theme="tomorrow" invertTheme />
+    <ChartMonitor theme="tomorrow" invertTheme tooltipOptions={{
+      styles: {
+        'color': 'white',
+      },
+    }} />
   </DockMonitor>
 );
 
