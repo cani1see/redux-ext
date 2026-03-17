@@ -26,6 +26,7 @@ const DevTools = createDevTools(
     changeMonitorKey="ctrl-m"
     defaultIsVisible={true}
     defaultPosition="bottom"
+    defaultSize={1}
   >
     <InspectorMonitor
       dataTypeKey={Symbol.for('__serializedType__')}
@@ -127,16 +128,11 @@ const DevToolsApp: React.FC = () => {
   return (
     <Provider store={store}>
       <div style={styles.container}>
-        <div style={styles.header}>
-          <span style={styles.title}>Redux DevTools</span>
-          <div style={styles.shortcuts}>
-            <span style={styles.shortcut}>Ctrl+H: Toggle</span>
-            <span style={styles.shortcut}>Ctrl+Q: Position</span>
-            <span style={styles.shortcut}>Ctrl+M: Switch Monitor (Inspector/Log/Chart)</span>
-          </div>
-        </div>
         <div style={styles.devtoolsWrapper}>
           <DevTools />
+        </div>
+        <div style={styles.tip}>
+          <span style={styles.shortcut}>Ctrl+M: Switch Monitor (Inspector/Log/Chart)</span>
         </div>
       </div>
     </Provider>
@@ -150,15 +146,21 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     flexDirection: 'column',
     backgroundColor: '#1e1e1e',
+    overflow: 'hidden',
   },
-  header: {
-    height: '40px',
+  tip: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    height: '20px',
+    minHeight: '20px',
     backgroundColor: '#252526',
-    borderBottom: '1px solid #3e3e42',
+    border: '1px solid #3e3e42',
+    borderTopLeftRadius: '5px',
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
     padding: '0 16px',
+    zIndex: 999999990,
   },
   title: {
     fontSize: '13px',
@@ -175,8 +177,11 @@ const styles: Record<string, React.CSSProperties> = {
   },
   devtoolsWrapper: {
     flex: 1,
+    display: 'flex',
+    flexDirection: 'column',
     overflow: 'hidden',
     position: 'relative',
+    minHeight: 0,
   },
   loading: {
     display: 'flex',
