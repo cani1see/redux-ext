@@ -1,11 +1,13 @@
 import {createWrapStore} from 'webext-redux';
 import {combineReducers, configureStore} from "@reduxjs/toolkit";
 import {slices} from "./slices";
-import logger from "redux-logger";
+import { createLogger } from "redux-logger";
 import { persistReducer, persistStore } from "redux-persist";
-import autoMergeLevel2 from "redux-persist/lib/stateReconciler/autoMergeLevel2";
+import autoMergeLevel2 from "redux-persist/es/stateReconciler/autoMergeLevel2";
 import {appStorageInstance} from "@/app/common/utils/indexeddb.ts";
 import {onStoreReady} from "@/background/onStoreReady.ts";
+
+const logger = createLogger();
 
 
 const rootReducer = combineReducers(slices);
@@ -25,7 +27,7 @@ const persistConfig = {
 
 const serializableCheckConfig = {
   serializableCheck: {
-    ignoredActions: ["persist/PERSIST"],
+    ignoredActions: ["persist/PERSIST", "persist/REHYDRATE", "persist/FLUSH", "persist/PAUSE", "persist/PURGE", "persist/REGISTER"],
   },
 };
 
