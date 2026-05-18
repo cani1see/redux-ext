@@ -7,6 +7,7 @@ export default defineConfig({
   srcDir: "src",
   outDir: "dist",
   publicDir: "static",
+  manifestVersion: 3,
   webExt: {
     chromiumArgs: ["--user-data-dir=./.wxt/chrome-data"],
   },
